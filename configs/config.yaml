@@ -1,0 +1,57 @@
+# ============================================================
+# configs/config.yaml | Project Configuration
+# ============================================================
+
+data:
+  raw_path: "data/raw/clinical_records.csv"
+  processed_path: "data/processed/features_engineered.csv"
+  feature_names_path: "data/feature_names.csv"
+  target_column: "cardiovascular_risk"
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  n_features: 20
+  knn_neighbors: 5
+  smote_k_neighbors: 5
+  pca_components: 15
+
+model:
+  xgboost:
+    max_depth: 6
+    learning_rate: 0.05
+    n_estimators: 300
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_metric: "auc"
+  random_forest:
+    n_estimators: 500
+    max_depth: 10
+    n_jobs: -1
+    random_state: 42
+  neural_net:
+    hidden_layers: [256, 128, 64, 32]
+    dropout: 0.3
+    epochs: 100
+    batch_size: 64
+    learning_rate: 0.001
+
+training:
+  n_optuna_trials: 50
+  cv_folds: 5
+  early_stopping_rounds: 20
+
+mlflow:
+  experiment_name: "healthcare-ml-v2"
+  tracking_uri: "http://localhost:5000"
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  rate_limit: "30/minute"
+  jwt_secret: "mediml-prod-secret-2024"
+
+paths:
+  model_output: "models/"
+  logs: "logs/"
+  reports: "reports/"

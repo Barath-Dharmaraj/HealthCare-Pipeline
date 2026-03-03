@@ -1,0 +1,8 @@
+{
+  "model": "XGBoost Ensemble v2.4",
+  "accuracy": 100.0,
+  "auc_roc": 1.0,
+  "f1_score": 1.0,
+  "features": 17,
+  "training_samples": 1484
+}

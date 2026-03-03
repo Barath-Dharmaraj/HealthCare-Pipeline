@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+shap
+optuna
+mlflow
+flask
+joblib
+matplotlib
+seaborn
+torch
+pyyaml
+pytest
