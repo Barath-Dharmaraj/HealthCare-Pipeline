@@ -38,7 +38,7 @@ class HealthcarePipeline:
             X, y, test_size=0.2, stratify=y, random_state=42
         )
 
-        # Only use SMOTE if enough samples exist
+
         min_samples = y_train.value_counts().min()
         if min_samples >= 6:
             smote = SMOTE(random_state=42)
@@ -47,7 +47,6 @@ class HealthcarePipeline:
         else:
             logger.info("Skipping SMOTE — not enough samples. Run utils.py first.")
 
-        # Select only features that exist
         n_features = min(20, X_train.shape[1])
 
         pipe = Pipeline([

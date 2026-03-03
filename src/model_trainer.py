@@ -9,13 +9,13 @@ from sklearn.metrics import roc_auc_score, f1_score, accuracy_score, classificat
 from pipeline import HealthcarePipeline
 
 def train():
-    # ── Load & preprocess data ───────────────────────────────
+  
     print("Loading data...")
     pipe = HealthcarePipeline(data_path="data/clinical_records.csv")
     X_train, X_test, y_train, y_test = pipe.run()
     print(f"Train: {X_train.shape} | Test: {X_test.shape}")
 
-    # ── Train XGBoost ────────────────────────────────────────
+  
     print("\nTraining XGBoost...")
     model = xgb.XGBClassifier(
         max_depth=6,
@@ -29,7 +29,7 @@ def train():
     model.fit(X_train, y_train)
     print("XGBoost training complete ✅")
 
-    # ── Evaluate ─────────────────────────────────────────────
+
     y_pred  = model.predict(X_test)
     y_proba = model.predict_proba(X_test)[:, 1]
 
@@ -43,12 +43,12 @@ def train():
     print(f"F1 Score : {f1}")
     print(classification_report(y_test, y_pred))
 
-    # ── Save model ───────────────────────────────────────────
+
     os.makedirs("models", exist_ok=True)
     joblib.dump(model, "models/ensemble_v2.pkl")
     print("Model saved to models/ensemble_v2.pkl ✅")
 
-    # ── Save metadata ────────────────────────────────────────
+
     metadata = {
         "model":    "XGBoost Ensemble v2.4",
         "accuracy": acc,

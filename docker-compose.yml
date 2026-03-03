@@ -16,30 +16,3 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-```
-
----
-
-## ✅ Final Complete Structure
-```
-mediml-healthcare/
-├── index.html                ✅ done (downloaded)
-├── README.md                 ✅ done (given earlier)
-├── requirements.txt          ✅ done (given earlier)
-├── Dockerfile                ✅ done (given earlier)
-├── docker-compose.yml        ✅ done (above)
-├── .gitignore                ✅ done (above)
-├── src/
-│   ├── pipeline.py           ✅ done (given earlier)
-│   ├── model_trainer.py      ✅ done (given earlier)
-│   ├── app.py                ✅ done (given earlier)
-│   └── utils.py              ✅ done (given earlier)
-├── notebooks/
-│   ├── 01_eda.ipynb          ✅ done (above)
-│   └── 02_training.ipynb     ✅ done (above)
-├── data/
-│   └── clinical_records.csv  ✅ done (above, run utils.py for full)
-├── models/
-│   └── model_metadata.json   ✅ done (above)
-└── configs/
-    └── config.yaml           ✅ done (above)

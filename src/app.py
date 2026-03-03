@@ -3,7 +3,6 @@ import joblib, numpy as np, pandas as pd, shap, time
 
 app = Flask(__name__)
 
-# Load model and pipeline
 MODEL    = joblib.load("models/ensemble_v2.pkl")
 PIPELINE = joblib.load("models/preprocessor.pkl")
 EXPLAINER = shap.TreeExplainer(MODEL)
